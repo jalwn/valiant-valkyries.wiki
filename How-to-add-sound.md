@@ -56,3 +56,12 @@ function checkFoodSnakeCollision() {
     }
 }
 ```
+
+One last thing, you also have to create an event listener, which will get executed whenever the audio ends. copy the one I have created for `eat_sfx` and modify it accordingly. To do this dynamically, create a loop that will will iterate through all the effects inside `sounds` object and add a event listener to the audio property of each sound. you can do this inside `init()` or a function that will get executed a startup.
+
+```js
+sounds.eat_sfx.audio.addEventListener("ended", function(){
+    sounds.eat_sfx.audio.currentTime = 0;
+    sounds.eat_sfx.isplaying = false
+})
+```
